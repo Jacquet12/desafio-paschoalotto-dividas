@@ -1,0 +1,22 @@
+<article class="debt-card" [class.expanded]="expanded">
+  <div class="debt-card-header">
+    <h3>{{ debt.productName }}</h3>
+    <span class="badge" [class.overdue]="maxDaysOverdue > 0">
+      {{ maxDaysOverdue > 0 ? maxDaysOverdue + ' dias em atraso' : 'Em dia' }}
+    </span>
+  </div>
+
+  <p class="total">
+    <span>Valor total atualizado</span>
+    <strong>{{ debt.totalUpdatedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+  </p>
+
+  <ul class="meta">
+    <li><span>Parcelas</span><strong>{{ installmentCount }}</strong></li>
+    <li><span>Maior atraso</span><strong>{{ maxDaysOverdue }} dias</strong></li>
+  </ul>
+
+  <button type="button" class="btn-details" (click)="onToggleDetails()">
+    {{ expanded ? 'Ocultar detalhes' : 'Ver detalhes' }}
+  </button>
+</article>

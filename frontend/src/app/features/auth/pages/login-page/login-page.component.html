@@ -1,0 +1,43 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">P</div>
+      <h1>Paschoalotto Debts</h1>
+      <p class="subtitle">Acesse sua conta para consultar dívidas</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label class="field-label" for="username">Usuário</label>
+      <input
+        class="field-input"
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        [(ngModel)]="username"
+        [disabled]="loading"
+        placeholder="Digite seu usuário"
+      />
+
+      <label class="field-label" for="password">Senha</label>
+      <input
+        class="field-input"
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        [disabled]="loading"
+        placeholder="Digite sua senha"
+      />
+
+      <app-alert *ngIf="errorMessage" [message]="errorMessage" type="error"></app-alert>
+
+      <button type="submit" class="btn-primary btn-primary--block" [disabled]="loading">
+        {{ loading ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="hint">Desenvolvimento: admin / admin123</p>
+  </div>
+</div>

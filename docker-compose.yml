@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: paschoalotto-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-paschoalotto_debts}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d paschoalotto_debts"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: paschoalotto-backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=paschoalotto_debts;Username=postgres;Password=postgres
+      Jwt__Issuer: PaschoalottoDebts
+      Jwt__Audience: PaschoalottoDebts
+      Jwt__Secret: super-secret-key-for-development-only-change-in-production
+      Jwt__ExpirationMinutes: "60"
+      Cache__DurationMinutes: "20"
+      Database__ApplyMigrationsOnStartup: "true"
+      Database__SeedOnStartup: "true"
+      Database__SeedFromCsvOnStartup: "true"
+      DataSeed__SourceType: "Excel"
+      DataSeed__ExcelFilePath: "DataSeed/BASE CLIENTES_DIVIDAS.xlsx"
+      DataSeed__CsvFilePath: "DataSeed/clientes_dividas.csv"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        API_URL: http://localhost:8080
+    container_name: paschoalotto-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

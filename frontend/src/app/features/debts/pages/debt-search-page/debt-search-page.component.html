@@ -1,0 +1,73 @@
+<app-header (logout)="logout()"></app-header>
+
+<main class="page">
+  <section class="surface-card">
+    <h2>Consulta de Dívidas</h2>
+    <p class="search-hint text-muted">
+      Informe o CPF do cliente para consultar produtos financeiros, parcelas e valores atualizados.
+    </p>
+
+    <form class="search-form" (ngSubmit)="search()">
+      <label class="field-label" for="cpf">CPF</label>
+      <input
+        class="field-input"
+        id="cpf"
+        name="cpf"
+        type="text"
+        inputmode="numeric"
+        autocomplete="off"
+        [ngModel]="cpf"
+        (ngModelChange)="onCpfInput($event)"
+        placeholder="000.000.000-00"
+        [disabled]="loading"
+      />
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ loading ? 'Consultando...' : 'Pesquisar' }}
+      </button>
+    </form>
+  </section>
+
+  <app-loading *ngIf="loading" message="Consultando dívidas..."></app-loading>
+  <app-alert *ngIf="errorMessage" [message]="errorMessage" type="error"></app-alert>
+  <app-alert *ngIf="infoMessage && !errorMessage" [message]="infoMessage" type="info"></app-alert>
+
+  <section *ngIf="!loading && !searched" class="welcome-panel">
+    <h3>Como funciona</h3>
+    <p>Digite o CPF com ou sem pontuação e clique em Pesquisar para visualizar o resumo e o detalhamento das dívidas.</p>
+  </section>
+
+  <section *ngIf="result && result.debts.length" class="result">
+    <article class="hero-summary">
+      <div>
+        <p class="label">Cliente</p>
+        <h2>{{ result.customerName }}</h2>
+        <p class="cpf">CPF {{ formattedCpf }}</p>
+      </div>
+      <ul class="stat-list">
+        <li>
+          <span>Produtos</span>
+          <strong>{{ productCount }}</strong>
+        </li>
+        <li class="highlight">
+          <span>Valor total atualizado</span>
+          <strong>{{ grandTotal | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</strong>
+        </li>
+      </ul>
+    </article>
+
+    <div class="stack">
+      <div *ngFor="let debt of result.debts">
+        <app-debt-card
+          [debt]="debt"
+          [expanded]="isSelected(debt)"
+          (details)="showDetails($event)"
+        />
+        <app-debt-details
+          *ngIf="isSelected(debt)"
+          [productName]="debt.productName"
+          [items]="debt.items"
+        />
+      </div>
+    </div>
+  </section>
+</main>

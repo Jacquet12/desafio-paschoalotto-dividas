@@ -1,0 +1,51 @@
+<section class="details" *ngIf="items.length">
+  <h3>Detalhamento — {{ productName }}</h3>
+
+  <div class="table-wrap desktop-only">
+    <table>
+      <thead>
+        <tr>
+          <th>Parcela</th>
+          <th>Vencimento</th>
+          <th>Valor original</th>
+          <th>Multa</th>
+          <th>Juros</th>
+          <th>Taxa adm.</th>
+          <th>Dias em atraso</th>
+          <th>Valor atualizado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.installmentNumber }}</td>
+          <td>{{ item.dueDate | date:'dd/MM/yyyy' }}</td>
+          <td>{{ item.originalAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>{{ item.fineAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>{{ item.interestAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>{{ item.administrativeFee | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+          <td>
+            <span class="days" [class.overdue]="item.daysOverdue > 0">{{ item.daysOverdue }}</span>
+          </td>
+          <td class="updated">{{ item.updatedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mobile-only">
+    <article class="mobile-card" *ngFor="let item of items">
+      <header>
+        <strong>Parcela {{ item.installmentNumber }}</strong>
+        <span class="days" [class.overdue]="item.daysOverdue > 0">{{ item.daysOverdue }} dias</span>
+      </header>
+      <dl>
+        <div><dt>Vencimento</dt><dd>{{ item.dueDate | date:'dd/MM/yyyy' }}</dd></div>
+        <div><dt>Valor original</dt><dd>{{ item.originalAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+        <div><dt>Multa</dt><dd>{{ item.fineAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+        <div><dt>Juros</dt><dd>{{ item.interestAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+        <div><dt>Taxa administrativa</dt><dd>{{ item.administrativeFee | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+        <div class="updated-row"><dt>Valor atualizado</dt><dd>{{ item.updatedAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>

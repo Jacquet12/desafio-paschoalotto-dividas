@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">P</div>
+      <div>
+        <h1>Paschoalotto Debts</h1>
+        <p class="subtitle">{{ subtitle }}</p>
+      </div>
+    </div>
+
+    @if (showLogout) {
+      <div class="actions">
+        <span class="user">Olá, {{ username }}</span>
+        <button type="button" class="btn-outline" (click)="logout.emit()">Sair</button>
+      </div>
+    }
+  </div>
+</header>

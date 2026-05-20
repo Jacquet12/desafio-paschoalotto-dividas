@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.angular/
+.vscode/
+.idea/
+.git/
+.gitignore
+npm-debug.log
+coverage/
+README.md

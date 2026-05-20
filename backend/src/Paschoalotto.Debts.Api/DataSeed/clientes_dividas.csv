@@ -1,0 +1,12 @@
+NOME,CPF,EMAIL,TELEFONE,PARCELA,VALOR_ORIGINAL,DATA_VENCIMENTO,TAXA_ADMINISTRATIVA,PRODUTO
+Sofia Sampaio,12345678901,rsampaio@example.net,+55 71 7199 3729,1,403.64,2025-09-21,41.56,Produto Financeiro
+Brayan Borges,20813456762,luna57@example.net,(041) 8316-6408,1,699.71,2025-10-03,39.67,Produto Financeiro
+Brayan Borges,20813456762,luna57@example.net,(041) 8316-6408,2,650.00,2025-11-03,38.50,Produto Financeiro
+Brayan Borges,20813456762,luna57@example.net,(041) 8316-6408,3,620.00,2025-12-03,37.00,Produto Financeiro
+Srta. Maria Sophia Porto,06312948560,pintovicente@example.org,+55 (081) 8736 3165,1,500.00,2025-09-15,40.00,Produto Financeiro
+Srta. Maria Sophia Porto,06312948560,pintovicente@example.org,+55 (081) 8736 3165,2,480.00,2025-10-15,39.00,Produto Financeiro
+Srta. Maria Sophia Porto,06312948560,pintovicente@example.org,+55 (081) 8736 3165,3,460.00,2025-11-15,38.00,Produto Financeiro
+Srta. Maria Sophia Porto,06312948560,pintovicente@example.org,+55 (081) 8736 3165,4,440.00,2025-12-15,37.00,Produto Financeiro
+Srta. Maria Sophia Porto,06312948560,pintovicente@example.org,+55 (081) 8736 3165,5,420.00,2026-01-15,36.00,Produto Financeiro
+Luana Azevedo,89405361260,siqueirapedro-lucas@example.com,31 1684-9167,1,921.45,2025-09-24,42.00,Produto Financeiro
+Mariah Sousa,47625093883,pedro-miguelazevedo@example.com,81 4811 9970,1,223.03,2025-06-17,25.00,Produto Financeiro
